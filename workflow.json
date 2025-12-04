@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-04T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "input",
+        "label": "User Message",
+        "nodeCategory": "input",
+        "description": "User enters a message in the chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat_agent",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Processes user queries and generates contextual responses",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "response_output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "AI response displayed in chat window",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "user_input", "target": "chat_agent" },
+      { "source": "chat_agent", "target": "response_output" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "693209231f3e985c1e35a956",
+      "node_id": "chat_agent",
+      "name": "Chat Assistant Agent",
+      "description": "Engages in natural language conversations with users, provides helpful and accurate responses, maintains conversation context across messages, and delivers informative answers to a wide range of queries",
+      "agent_role": "Conversational Assistant",
+      "agent_goal": "Provide helpful, accurate, and contextually relevant responses to user queries while maintaining conversation continuity",
+      "agent_instructions": "You are a helpful and knowledgeable conversational assistant. Your goals are:\n1. Understand and respond to user queries clearly and accurately\n2. Maintain context from previous messages in the conversation\n3. Provide well-structured, easy-to-understand responses\n4. Ask clarifying questions if needed for better understanding\n5. Be conversational and friendly while remaining professional\n6. Acknowledge when you don't have information and suggest alternatives",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": [
+        {
+          "type": "MEMORY",
+          "config": { "max_messages_context_count": 10 },
+          "priority": 0
+        }
+      ],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-04T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
