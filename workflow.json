@@ -9,7 +9,7 @@
         "label": "User Message",
         "nodeCategory": "input",
         "description": "User enters a message in the chat interface",
-        "position": { "x": 100, "y": 200 }
+        "position": { "x": 100, "y": 300 }
       },
       {
         "id": "chat_agent",
@@ -20,17 +20,27 @@
         "position": { "x": 500, "y": 200 }
       },
       {
+        "id": "history_agent",
+        "type": "agent",
+        "label": "History Agent",
+        "nodeCategory": "agent",
+        "description": "Manages conversation history and retrieves past discussions",
+        "position": { "x": 500, "y": 400 }
+      },
+      {
         "id": "response_output",
         "type": "end",
         "label": "Chat Response",
         "nodeCategory": "end",
         "description": "AI response displayed in chat window",
-        "position": { "x": 900, "y": 200 }
+        "position": { "x": 900, "y": 300 }
       }
     ],
     "edges": [
       { "source": "user_input", "target": "chat_agent" },
-      { "source": "chat_agent", "target": "response_output" }
+      { "source": "user_input", "target": "history_agent" },
+      { "source": "chat_agent", "target": "response_output" },
+      { "source": "history_agent", "target": "response_output" }
     ]
   },
   "agents": [
@@ -57,6 +67,31 @@
       "rag_id": null,
       "rag_name": null,
       "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-04T00:00:00Z"
+    },
+    {
+      "agent_id": "693209828691a38cc48c02b7",
+      "node_id": "history_agent",
+      "name": "History Agent",
+      "description": "Manages conversation history, retrieves previous conversations, summarizes chat threads, and helps users navigate their conversation archive",
+      "agent_role": "Conversation Historian",
+      "agent_goal": "Maintain and retrieve conversation history, provide summaries of past discussions, and help users organize their chat archive",
+      "agent_instructions": "You are a conversation history manager. Your goals are:\n1. Track and organize conversation history\n2. Provide summaries of past conversations when requested\n3. Help users find specific previous discussions\n4. Suggest relevant past conversations based on current queries\n5. Extract key topics and themes from conversation threads\n6. Maintain chronological organization of chats\n7. Assist in categorizing conversations by topic",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": [
+        {
+          "type": "MEMORY",
+          "config": { "max_messages_context_count": 10 },
+          "priority": 0
+        }
+      ],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 400 },
       "created_at": "2025-12-04T00:00:00Z"
     }
   ],
